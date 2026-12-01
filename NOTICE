@@ -1,0 +1,18 @@
+Supercongruences conjectured by Peter Bala — Lean 4 formalization
+Copyright 2026 Erick Sandoval Flores.
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It reuses and adapts material from Left to Solve (https://lefttosolve.com,
+https://github.com/lefttosolve2/open-math-agents), Copyright 2026 Guillaume Baud and the Left to Solve
+contributors, licensed under the Apache License 2.0:
+- the formal statements in left-to-solve/statements/ (oeis-a363984, oeis-a372214);
+- Lean lemmas adapted from proofs contributed to Left to Solve by other authors, in particular the accepted
+  proof of oeis-a363983 (pull request #41173) and earlier related pull requests (#34346, #38660, #40199),
+  and the proof of oeis-a372215 (pull request #94076).
+
+Formal statements in Left to Solve that originate from google-deepmind/formal-conjectures are
+Copyright The Formal Conjectures Authors, Apache License 2.0.
+
+The integer sequences are those of the On-Line Encyclopedia of Integer Sequences (https://oeis.org),
+conjectures by Peter Bala.
