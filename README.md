@@ -13,10 +13,13 @@ All proofs below are checked by the Lean 4 kernel and depend only on the standar
 | `lean/Bivariate.lean` (+ the modules it imports) | **Theorem A** of the paper: for the two-parameter sum `A(u,v)` and every prime `p ≥ 5`, `A(u p^r, v p^r) ≡ A(u p^(r-1), v p^(r-1)) (mod p^(3r))`, and the companion congruence shifted in the first index (`Familia.towers`). Specializations: the conjectures for OEIS [A363984](https://oeis.org/A363984) (`Familia.a363984`) and [A363983](https://oeis.org/A363983) (`Familia.a363983`). | ≈ 4 700 (all modules) |
 | `left-to-solve/proofs/oeis-a363984.lean` | Bala's pair of supercongruences for A363984, against the official statement in `left-to-solve/statements/`. Self-contained. Submitted as [lefttosolve2/open-math-agents#163996](https://github.com/lefttosolve2/open-math-agents/pull/163996). | 3 584 |
 | `left-to-solve/proofs/oeis-a372214.lean` | Bala's supercongruence for OEIS [A372214](https://oeis.org/A372214) (the case `c = 2`, `m = 1` of Theorem B of the paper), against the official statement. Self-contained. Submitted as [lefttosolve2/open-math-agents#171407](https://github.com/lefttosolve2/open-math-agents/pull/171407). | 4 100 |
+| `legendre/` (11 modules) | **Powers of Legendre polynomials**, in full: Bala's congruences for OEIS [A364301](https://oeis.org/A364301), [A364116](https://oeis.org/A364116), [A364302](https://oeis.org/A364302) and [A364117](https://oeis.org/A364117) for every prime `p ≥ 5` and every height (`LegendrePowers.A364301`, …), the extension to `p = 3` for A364302/A364117, and the counterexample `a(3) = 5623 ≡ 34 (mod 81)` to the published claim for A364116 at `p = 3` (`LegendrePowers.A364116_at_three`). | ≈ 1 550 |
+| `apery/` (87 modules, plus 8 from `lean/`) | **Apéry diagonals** [A362726](https://oeis.org/A362726) and [A362728](https://oeis.org/A362728), formalized part of Theorem C: height one for every prime `p ≥ 7`, every `n` and both signs (`AperyDiagonal.height_one_dvd`); height two for `7 ≤ p < 128` (`AperyDiagonal.height_two_below_128`) and for every `p ≥ 7` conditionally on one explicit finite congruence mod `p²` (`AperyLogBlocks.height_two_dvd_of_lift`); plus the uniform ingredients (Apéry recurrence, Lucas, reflection, Gauss/Dwork integrality, hypergeometric fourth variation, Bernoulli lift). | ≈ 11 800 |
+| `apery/scripts/`, `apery/audit/` | Exact-arithmetic certificates for Theorem C (`r3_certificates.py`: the eight certificate blocks of the all-heights proof; `audit/replay.py` re-runs them) and the independent audit checks (`audit/direct.py`: direct verification of `u(np^r) ≡ u(np^(r−1)) (mod p^(3r))` from the definition, up to height 4 for `p = 7, 11, 13`). | — |
 | `scripts/verify.py` | Exact-arithmetic checks of every numerical claim in the paper (pure Python 3). | — |
 
-Theorem B in its general form (the family `G_c`, `c ∈ {−1,0,1,2,3}`, with independent degree and exponent) and the
-partial results on A362726/A362728 are proved in the paper but are **not** formalized here.
+Theorem B in its general form (the family `G_c`, `c ∈ {−1,0,1,2,3}`, with independent degree and exponent) and
+Theorem C at heights `r ≥ 3` (and height two for `p ≥ 128`) are proved in the paper but are **not yet** formalized here.
 
 ## Environment
 
@@ -35,7 +38,9 @@ provides Mathlib at the revision above (for example a checkout of formal-conject
 MATHLIB_PROJECT=/path/to/that/project bash scripts/build.sh
 ```
 
-The script compiles the twelve modules in dependency order and prints the axioms of the main theorems.
+The script compiles the twelve modules in dependency order and prints the axioms of the main theorems. Likewise
+`bash legendre/build.sh` and `bash apery/build.sh` (same `MATHLIB_PROJECT`; they reuse modules from `lean/`). The Apéry
+build takes a while; it is run with `-M 8500` (MB) per module.
 
 **The Left to Solve files (`left-to-solve/`).** They import `OMAStatements.S_oeis_*` and are checked with the
 [Left to Solve](https://lefttosolve.com) client:
@@ -48,7 +53,7 @@ tools/oma.sh check oeis-a363984        # -> ACCEPTED: kernel accepted; axioms wi
 
 and likewise for `oeis-a372214`.
 
-**Numerical checks.** `python3 scripts/verify.py` (add `sweep` for the long sweep over primes `7 ≤ p ≤ 16384`).
+**Numerical checks.** `python3 scripts/verify.py` (add `sweep` for the long sweep over primes `7 ≤ p ≤ 16384`); `python3 apery/audit/replay.py` for the Theorem C certificates.
 
 ## How this was made
 
