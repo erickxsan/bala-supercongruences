@@ -24,7 +24,12 @@ if (($# == 0)); then
     AperyHarmonicDigit AperyHarmonicSums AperyHarmonicLift AperyHarmonicBernoulli AperyFactorialDigit \
     AperyRelativeDigit AperyScaledRows AperyUnitExpansion AperyUnitBlockDigit AperyInputTelescope AperySignedDigit AperyInputDigit \
     AperyPrimitiveScalar AperyHeightTwoReduction AperyBilateralRec AperyTransportTwo AperyResidueTwo \
-    AperySquareBlock AperyLogBlocks AperyLiftCriterion AperyLiftTest AperyBounded
+    AperySquareBlock AperyLogBlocks AperyLiftCriterion AperyLiftTest AperyBounded \
+    AperyLiftEdge AperyLiftGamma AperyLiftGammaShift AperyLiftTelescoping \
+    AperyLiftTerms AperyLiftLocal AperyLiftAuxiliary AperyLiftPolynomial \
+    AperyLiftEvaluation AperyLiftWeights AperyLiftWeightedSums \
+    AperyLiftCyclotomic AperyLiftData AperyLiftFactor AperyLiftDeformation AperyLiftTransfer AperyLiftEndpoints \
+    AperyLiftModel AperyLiftSpecialization AperyLiftApplication AperyLiftCombine AperyLiftAssembly AperyHeightTwo
 fi
 for module in "$@"; do
   echo "== $module"
