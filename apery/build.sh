@@ -29,7 +29,24 @@ if (($# == 0)); then
     AperyLiftTerms AperyLiftLocal AperyLiftAuxiliary AperyLiftPolynomial \
     AperyLiftEvaluation AperyLiftWeights AperyLiftWeightedSums \
     AperyLiftCyclotomic AperyLiftData AperyLiftFactor AperyLiftDeformation AperyLiftTransfer AperyLiftEndpoints \
-    AperyLiftModel AperyLiftSpecialization AperyLiftApplication AperyLiftCombine AperyLiftAssembly AperyHeightTwo
+    AperyLiftModel AperyLiftSpecialization AperyLiftApplication AperyLiftCombine AperyLiftAssembly AperyHeightTwo \
+    AperyTowerGain AperyTowerEndpoint AperyTowerTriangular AperyTowerTransport AperyTowerPure \
+    AperyTowerMatrix AperyTowerDeterminant AperyTowerOrbit \
+    AperyTowerRank AperyTowerInterior AperyTowerTrace AperyTowerRecursion AperyTowerOrbitGain \
+    AperyTowerReduction AperyTowerObstruction AperyTowerHarmonic AperyTowerEndpointDigit AperyTowerBilateral \
+    AperyTowerSamples AperyTowerFirstMatrix AperyTowerPrefactor AperyTowerPrefactorEval \
+    AperyTowerR14 AperyTowerSummation AperyTowerPromotion AperyTowerFractions \
+    AperyTowerSevenRank AperyTowerSevenPromotion AperyTowerDescent AperyTowerRelative \
+    AperyTowerPrefixDigit AperyTowerLipschitz AperyTowerTraceGain \
+    AperyTowerPair AperyTowerFinite AperyTowerSevenThird AperyTowerSign AperyTowerEquivalence AperyTowerBlocks \
+    AperyTowerSubdivision AperyTowerDigitPrefix AperyTowerTree AperyTowerTreeOrigin AperyTowerTreeBounds AperyTowerTreeInduction \
+    AperyTowerPropagation AperyTowerThird AperyTowerScalar AperyTowerR13Multiple AperyTowerR13Boundary \
+    AperyTowerR13Taylor AperyTowerR13Harmonic AperyTowerR13Shift AperyTowerR13Unit AperyTowerR13Partition \
+    AperyTowerR13Arguments AperyTowerR13Linear AperyTowerR13Factors AperyTowerR13 \
+    AperyTowerR13Rational AperyTowerR13Product AperyTowerR13Vector \
+    AperyTowerFarReflection AperyTowerFarInput AperyTowerFarBlock AperyTowerBilateralReduction AperyTowerWronskianReduction \
+    AperyTowerTerminating AperyTowerTerminatingSums AperyTowerTerminatingPrefactor AperyTowerVectorMap \
+    AperyTowerSeriesVector AperyTowerLocalMass AperyTowerSeriesEdge AperyTower
 fi
 for module in "$@"; do
   echo "== $module"
