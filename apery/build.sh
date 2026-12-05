@@ -46,7 +46,8 @@ if (($# == 0)); then
     AperyTowerR13Rational AperyTowerR13Product AperyTowerR13Vector \
     AperyTowerFarReflection AperyTowerFarInput AperyTowerFarBlock AperyTowerBilateralReduction AperyTowerWronskianReduction \
     AperyTowerTerminating AperyTowerTerminatingSums AperyTowerTerminatingPrefactor AperyTowerVectorMap \
-    AperyTowerSeriesVector AperyTowerLocalMass AperyTowerSeriesEdge AperyTower
+    AperyTowerSeriesVector AperyTowerLocalMass AperyTowerSeriesEdge AperyTower \
+    AperyIterateTransport AperyIterate
 fi
 for module in "$@"; do
   echo "== $module"
