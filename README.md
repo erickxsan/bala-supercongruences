@@ -1,7 +1,7 @@
 # Supercongruences conjectured by Peter Bala — Lean 4 formalization
 
 Companion code for the paper *Supercongruences for some binomial sums conjectured by Peter Bala*
-(Erick Sandoval Flores, 2026; preprint in preparation).
+(Erick Sandoval Flores, 2026). Preprint: [doi:10.5281/zenodo.25311736](https://doi.org/10.5281/zenodo.25311736).
 
 All proofs below are checked by the Lean 4 kernel and depend only on the standard axioms
 `propext`, `Classical.choice` and `Quot.sound` (no `sorry`, no `axiom`, no `native_decide`).
